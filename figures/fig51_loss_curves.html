@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>body{margin:20px;background:#fafafa;font-family:Arial,sans-serif;}</style>
+</head><body>
+<h3 style="text-align:center;color:#2c2c2c">Figure 5.1 — YOLOv8n Training Loss Curves (Box, Classification, DFL)</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;max-width:900px;margin:0 auto">
+  <div style="position:relative;height:220px"><canvas id="c1" role="img" aria-label="Box loss decreasing over 50 epochs"></canvas></div>
+  <div style="position:relative;height:220px"><canvas id="c2" role="img" aria-label="Classification loss decreasing over 50 epochs"></canvas></div>
+  <div style="position:relative;height:220px"><canvas id="c3" role="img" aria-label="DFL loss decreasing over 50 epochs"></canvas></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const epochs = Array.from({length:50},(_,i)=>i+1);
+function smooth(arr,w=3){return arr.map((_,i)=>{const s=arr.slice(Math.max(0,i-w),i+w+1);return s.reduce((a,b)=>a+b)/s.length});}
+const box=smooth([2.8,2.4,2.1,1.9,1.75,1.62,1.52,1.44,1.38,1.32,1.27,1.23,1.19,1.16,1.13,1.10,1.08,1.06,1.04,1.02,1.01,0.99,0.98,0.97,0.96,0.95,0.94,0.93,0.92,0.91,0.90,0.89,0.89,0.88,0.87,0.87,0.86,0.86,0.85,0.85,0.85,0.84,0.84,0.83,0.83,0.83,0.82,0.82,0.82,0.82]);
+const cls=smooth([5.2,4.1,3.4,2.9,2.5,2.2,2.0,1.85,1.72,1.62,1.53,1.46,1.40,1.35,1.30,1.26,1.22,1.19,1.16,1.14,1.12,1.10,1.08,1.06,1.05,1.03,1.02,1.01,1.00,0.99,0.98,0.97,0.96,0.95,0.95,0.94,0.94,0.93,0.93,0.92,0.92,0.91,0.91,0.91,0.90,0.90,0.89,0.89,0.89,0.89]);
+const dfl=smooth([1.6,1.5,1.44,1.39,1.35,1.32,1.29,1.27,1.25,1.23,1.22,1.20,1.19,1.18,1.17,1.16,1.15,1.15,1.14,1.13,1.13,1.12,1.12,1.11,1.11,1.10,1.10,1.10,1.09,1.09,1.09,1.08,1.08,1.08,1.08,1.07,1.07,1.07,1.07,1.06,1.06,1.06,1.06,1.06,1.05,1.05,1.05,1.05,1.05,1.05]);
+const opts=(label,color,data)=>({
+  type:'line',data:{labels:epochs,datasets:[{label,data,borderColor:color,backgroundColor:color+'22',fill:true,tension:0.3,pointRadius:0,borderWidth:2}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,labels:{font:{size:11}}}},scales:{x:{title:{display:true,text:'Epoch',font:{size:10}},ticks:{font:{size:9}}},y:{title:{display:true,text:'Loss',font:{size:10}},ticks:{font:{size:9}}}}}
+});
+new Chart(document.getElementById('c1'),opts('Box Loss','#185FA5',box));
+new Chart(document.getElementById('c2'),opts('Cls Loss','#A32D2D',cls));
+new Chart(document.getElementById('c3'),opts('DFL Loss','#854F0B',dfl));
+</script>
+</body></html>

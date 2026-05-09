@@ -1,0 +1,38 @@
+<svg width="900" height="240" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <rect width="900" height="240" fill="#FAFAFA" rx="8"/>
+  <text x="450" y="26" text-anchor="middle" font-size="16" font-weight="bold" fill="#2C2C2C">NEU Surface Defect Dataset — 6 Defect Classes</text>
+  <!-- 6 placeholder boxes representing sample images -->
+  <!-- Row of 6 boxes -->
+  <rect x="20"  y="44" width="130" height="130" rx="6" fill="#D3D1C7" stroke="#888780" stroke-width="1"/>
+  <rect x="165" y="44" width="130" height="130" rx="6" fill="#C0DD97" stroke="#639922" stroke-width="1"/>
+  <rect x="310" y="44" width="130" height="130" rx="6" fill="#B5D4F4" stroke="#378ADD" stroke-width="1"/>
+  <rect x="455" y="44" width="130" height="130" rx="6" fill="#F5C4B3" stroke="#D85A30" stroke-width="1"/>
+  <rect x="600" y="44" width="130" height="130" rx="6" fill="#FAC775" stroke="#BA7517" stroke-width="1"/>
+  <rect x="745" y="44" width="130" height="130" rx="6" fill="#CED0F6" stroke="#7F77DD" stroke-width="1"/>
+
+  <!-- Class label text inside each box -->
+  <text x="85"  y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#444">Crazing</text>
+  <text x="85"  y="133" text-anchor="middle" font-size="10" fill="#666">Fine crack network</text>
+  <text x="230" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#27500A">Inclusion</text>
+  <text x="230" y="133" text-anchor="middle" font-size="10" fill="#444">Embedded particles</text>
+  <text x="375" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#0C447C">Patches</text>
+  <text x="375" y="133" text-anchor="middle" font-size="10" fill="#444">Oxidation regions</text>
+  <text x="520" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#712B13">Pitted Surface</text>
+  <text x="520" y="133" text-anchor="middle" font-size="10" fill="#444">Surface depressions</text>
+  <text x="665" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#633806">Rolled-in Scale</text>
+  <text x="665" y="133" text-anchor="middle" font-size="10" fill="#444">Scale fragments</text>
+  <text x="810" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#3C3489">Scratches</text>
+  <text x="810" y="133" text-anchor="middle" font-size="10" fill="#444">Linear marks</text>
+
+  <!-- Stats below -->
+  <text x="85"  y="196" text-anchor="middle" font-size="10" fill="#666">300 images</text>
+  <text x="230" y="196" text-anchor="middle" font-size="10" fill="#666">300 images</text>
+  <text x="375" y="196" text-anchor="middle" font-size="10" fill="#666">300 images</text>
+  <text x="520" y="196" text-anchor="middle" font-size="10" fill="#666">300 images</text>
+  <text x="665" y="196" text-anchor="middle" font-size="10" fill="#666">300 images</text>
+  <text x="810" y="196" text-anchor="middle" font-size="10" fill="#666">300 images</text>
+
+  <rect x="20" y="210" width="860" height="18" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+  <text x="450" y="223" text-anchor="middle" font-size="10" fill="#085041">Total: 1,800 grayscale images · 200×200 px · 80/20 train-val split · YOLO TXT format annotations</text>
+  <text x="450" y="236" text-anchor="middle" font-size="9" fill="#888">Figure 3.3 — NEU Surface Defect Dataset Class Overview (replace boxes with real sample images in the printed report)</text>
+</svg>

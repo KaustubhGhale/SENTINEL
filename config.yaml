@@ -1,0 +1,47 @@
+system:
+  name: SENTINEL
+  version: 1.0.0
+  offline: true
+
+paths:
+  vision_data: data/vision
+  milling_csv: data/milling/processed/mill.csv
+  turbofan_dir: data/turbofan
+  knowledge_docs: data/knowledge_docs
+  faiss_index: data/models/faiss.index
+  faiss_meta: data/models/faiss_meta.pkl
+  yolo_weights: data/models/best.pt
+  prophet_model: data/models/prophet.pkl
+  yolo_base: yolov8n.pt
+
+vision:
+  classes: [crazing, inclusion, patches, pitted_surface, rolled-in_scale, scratches]
+  img_size: 640
+  epochs: 30
+  batch: 8
+  conf: 0.40
+  iou: 0.45
+
+forecasting:
+  dataset: turbofan           # or milling
+  turbofan_set: FD001         # FD001 is the simplest, single op condition
+  max_rul: 125                # standard CMAPSS cap
+  forecast_horizon: 30
+  changepoint_prior: 0.05
+
+knowledge:
+  embedding_model: all-MiniLM-L6-v2
+  chunk_size: 500
+  chunk_overlap: 50
+  top_k: 4
+
+reasoning:
+  model: llama3
+  host: http://localhost:11434
+  max_tokens: 1024
+  temperature: 0.2
+  system_prompt: |
+    You are SENTINEL, an offline industrial decision intelligence system.
+    You receive structured data: vision detections, sensor forecasts, and retrieved knowledge.
+    Output a clear decision with confidence, step-by-step reasoning, evidence sources, and recommended action.
+    Be direct and factual. No filler. Industry-appropriate language only.
